@@ -1,0 +1,59 @@
+.root {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+
+    .container {
+        position: relative;
+        flex-grow: 1; /* 关键：使其占据垂直方向的剩余空间 */
+        overflow: hidden; /* 防止图表溢出到按钮区域 */
+    }
+
+    .btn-container {
+        display: flex;
+        justify-content: start;
+
+        .btn {
+            width: 30px;
+            height: 30px;
+            background-position: center;
+            background-size: contain;
+            background-repeat: no-repeat;
+            cursor: pointer;
+            align-self: center;
+            margin: 10px;
+        }
+
+        .btn-switch {
+            background-image: url('../../../assets/img/tree1.svg');
+
+            &:hover {
+                background-image: url('../../../assets/img/tree1_over.svg');
+                background-color: beige;
+            }
+        }
+
+        .btn-export {
+            background-image: url('../../../assets/img/export_png.svg');
+
+            &:hover {
+                background-image: url('../../../assets/img/export_png_over.svg');
+            }
+        }
+
+        .btn-fit {
+            background-image: url('../../../assets/img/fit.svg');
+
+            &:hover {
+                background-image: url('../../../assets/img/fit_over.svg');
+            }
+        }
+
+        .btn-roate {
+            transform: rotate(-90deg);
+            transform-origin: center center;
+        }
+    }
+
+}

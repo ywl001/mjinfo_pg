@@ -1,0 +1,27 @@
+.w100 {
+  width: 100%;
+}
+
+.content{
+  background-color:aliceblue;
+  border-radius: 30px;
+  border: solid #888888 1px;
+}
+
+mat-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+}
+
+.switch {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.message {
+  text-align: center;
+  margin-top: 10px;
+  color: #d9534f;
+}

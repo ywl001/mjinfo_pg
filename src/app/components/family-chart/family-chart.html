@@ -1,0 +1,15 @@
+<div class="root" #root>
+  <div class="btn-container">
+    <div
+      class="btn btn-switch" title="改变排列"
+      [ngClass]="{ 'btn-roate': horizontal }"
+      (click)="onClick()"
+    ></div>
+    <div class="btn btn-export" title="导出图片" (click)="exportToPng()"></div>
+    <div class="btn btn-fit" title="显示全图" (click)="fitToViewAdaptive()"></div>
+  </div>
+
+  <div class = "container" #container>
+    <div #componentLayer style="position: absolute; top: 0; left: 0;"></div>
+  </div>
+</div>

@@ -1,0 +1,6 @@
+<mat-action-list>
+    @for (item of menu; track $index) {
+        <button mat-list-item (click)="onClick(item)">{{item.name}}</button>
+    }
+</mat-action-list>
+<input type="file" #fileInput multiple accept=".jpg,.jpeg,.png" hidden />

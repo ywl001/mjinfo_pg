@@ -1,0 +1,41 @@
+<div class="container">
+  <div class="title-container">
+    <div class="title">{{ data.attributes.name }}</div>
+    @if (data.attributes.tel) {
+      <div class="subtitle">{{ data.attributes.tel }}</div>
+    }
+    @if(data.attributes.resident_count){
+      <div class="subtitle">居民数：{{data.attributes.resident_count}}</div>
+    }
+  </div>
+  <!-- <input type="file" #fileInput multiple (change)="onUpload($event)" accept=".jpg,.jpeg,.png" hidden /> -->
+  @if (images().length) {
+    <div class="images-container">
+        @for (img of images(); track $index) {
+          <div class="photo-wrapper" (click)="onPreview($index)">
+            <img
+              class="photo-item"
+              [src]="img.thumb_url"
+              alt="图片"
+            />
+      
+            @if (img.image_type === 'pano') {
+              <img
+                src="assets/img/pano.svg"
+                class="pano-icon"
+                alt="全景"
+              />
+            }
+          </div>
+        }
+      </div>
+  }
+
+  <div>
+    @if (data.attributes.summary) {
+      <div class="text-container">
+        <p>{{ data.attributes.summary }}</p>
+      </div>
+    }
+  </div>
+</div>

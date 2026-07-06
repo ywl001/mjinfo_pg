@@ -1,0 +1,25 @@
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 8px;
+    width: 500px;
+  }
+  
+  .radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  
+    mat-radio-button {
+      background-color: #f5f5f5;
+      border-radius: 8px;
+      padding: 4px 12px;
+    }
+  }
+  
+  .remark {
+    width: 100%;
+  }
+
+  

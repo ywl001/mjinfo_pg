@@ -1,0 +1,28 @@
+<div class="window" style="position: absolute;"
+     [style.left.px]="x"
+     [style.top.px]="y"
+     [style.width.px]="w"
+     [style.height.px]="h"
+     [class.maximized]="isMaximized"
+     (mousedown)="onContentMouseDown($event)">
+
+  <!-- 标题栏 -->
+  <div class="title-bar" (mousedown)="start($event, 'move')">
+    <span class="title">{{ title }}</span>
+    <div class="buttons">
+      <button class="btn minimize" (click)="minimize.emit()">−</button>
+      <button class="btn maximize" (click)="toggleMaximize()">□</button>
+      <button class="btn close" (click)="close.emit()">×</button>
+    </div>
+  </div>
+
+  <!-- 内容区 -->
+  <div class="content">
+    <ng-content></ng-content>
+  </div>
+
+  <!-- 调整大小柄 -->
+  <div class="resize right" (mousedown)="start($event, 'right')"></div>
+  <div class="resize bottom" (mousedown)="start($event, 'bottom')"></div>
+  <div class="resize corner" (mousedown)="start($event, 'corner')"></div>
+</div>

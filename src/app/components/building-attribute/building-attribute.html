@@ -1,0 +1,94 @@
+<h1 mat-dialog-title>
+  {{ form.get("building_name")?.value || "添加楼栋" }}
+</h1>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div mat-dialog-content class="form-vertical">
+    <mat-checkbox
+      style="margin-bottom: 10px"
+      formControlName="differentHomeCount"
+      >每单元户数不同</mat-checkbox
+    >
+    <mat-form-field appearance="outline">
+      <mat-label>楼栋名称</mat-label>
+      <input matInput formControlName="name" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>楼号</mat-label>
+      <input matInput formControlName="display_name" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>楼层数</mat-label>
+      <input matInput formControlName="count_floor" type="number" />
+    </mat-form-field>
+
+    @if (form.get("differentHomeCount")?.value) {
+      <div class="custom-mode">
+        <mat-form-field appearance="outline">
+          <mat-label>依次输入每单元户数，用逗号或空格分隔</mat-label>
+          <input
+            matInput
+            formControlName="unitsInput"
+            placeholder="例如：2,2,3,3"
+          />
+          @if (form.get("unitsInput")?.invalid) {
+            <mat-error>{{ customUnitsErrorMessage }}</mat-error>
+          }
+        </mat-form-field>
+      </div>
+    }
+    @if (!form.get("differentHomeCount")?.value) {
+      <mat-form-field appearance="outline">
+        <mat-label>单元数</mat-label>
+        <input matInput formControlName="count_unit" type="number" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>每单元户数</mat-label>
+        <input matInput formControlName="count_home" type="number" />
+      </mat-form-field>
+    }
+
+    <mat-form-field appearance="outline">
+      <mat-label>乡镇</mat-label>
+      <input matInput [matAutocomplete]="autoTown" formControlName="town" />
+      <mat-autocomplete #autoTown="matAutocomplete">
+        @for (item of towns; track $index) {
+          <mat-option [value]="item">{{ item }}</mat-option>
+        }
+      </mat-autocomplete>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>社区</mat-label>
+      <input matInput formControlName="community" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>小区名字</mat-label>
+      <input matInput formControlName="xiaoqu" />
+    </mat-form-field>
+
+    <div class="radio-group">
+      <mat-label class="radio-label">排序方式</mat-label>
+      <mat-radio-group formControlName="sort_type" class="radio-options">
+        <mat-radio-button [value]="'1'">连续</mat-radio-button>
+        <mat-radio-button [value]="'2'">单元</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+
+  <div mat-dialog-actions align="end" class="btn-container">
+    <button mat-stroked-button mat-dialog-close>取消</button>
+    <button
+      mat-raised-button
+      color="primary"
+      type="submit"
+      [disabled]="form.invalid"
+    >
+      确定
+    </button>
+  </div>
+</form>

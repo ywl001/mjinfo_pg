@@ -1,0 +1,67 @@
+
+<form [formGroup]="form" class="formContainer">
+  <mat-form-field appearance="outline">
+    <mat-label>监控类型</mat-label>
+    <input matInput formControlName="camera_type" [matAutocomplete]="auto" />
+    <mat-autocomplete #auto="matAutocomplete">
+      @for (item of camera_types; track $index) {
+        <mat-option [value]="item.name">
+          <span>{{ item.name }}</span>
+        </mat-option>
+      }
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <!-- 名称 -->
+  <mat-form-field appearance="outline">
+    <mat-label>监控名称:</mat-label>
+    <input matInput formControlName="name" />
+  </mat-form-field>
+
+  <!-- 所属单位 -->
+  <mat-form-field appearance="outline">
+    <mat-label>所属单位:</mat-label>
+    <input matInput placeholder="请输入所属单位" formControlName="owner" />
+  </mat-form-field>
+
+  <!-- 照射方向（球机不显示） -->
+
+  <mat-form-field appearance="outline">
+    <mat-label>照射方向:</mat-label>
+    <input
+      matInput
+      readonly
+      placeholder="请选择照射方向"
+      formControlName="angle"
+      (click)="onAngleInput()"
+    />
+  </mat-form-field>
+
+  <!-- 角度选择器 -->
+  <!-- @if (isShowZnzUI) {
+    <app-angle-picker
+      [initialAngle]="form.value.angle"
+      (angleChanged)="onAngleChanged($event)"
+    ></app-angle-picker>
+  } -->
+
+  <mat-form-field appearance="outline">
+    <mat-label>可见比例：</mat-label>
+    <input
+      matInput
+      formControlName="display_scale"
+      [matAutocomplete]="autoScale"
+    />
+    <mat-autocomplete #autoScale="matAutocomplete">
+      @for (item of scales; track $index) {
+        <mat-option [value]="item">{{ item }}</mat-option>
+      }
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <!-- 按钮 -->
+  <div class="buttons">
+    <button mat-stroked-button color="warn" (click)="onCancel()">取消</button>
+    <button mat-raised-button color="primary" (click)="onSubmit()">确定</button>
+  </div>
+</form>

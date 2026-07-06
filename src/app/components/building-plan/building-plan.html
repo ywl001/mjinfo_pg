@@ -1,0 +1,20 @@
+<div #root class="root" cdkDrag [style.width.px]="width_rootDiv" [style.height.px]="height_rootDiv">
+    <!-- 标题栏 -->
+    <div class="title" cdkDragHandle>
+      <span>{{title}}</span>
+      <div class="window-btns">
+        <button (click)="onMinimize()">—</button>
+        <button (click)="onMaximize()">□</button>
+        <button (click)="onClose()">×</button>
+      </div>
+    </div>
+  
+    <!-- 平面图内容 -->
+    <div class="planContainer">
+      <div class="roomContainer" [style.width.px]="width_roomContainer" [style.height.px]="height_roomContainer">
+        <canvas #bgCanvas></canvas>
+        <ng-template #roomContainer></ng-template>
+      </div>
+    </div>
+  </div>
+  

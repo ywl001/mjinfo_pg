@@ -1,0 +1,40 @@
+.form-vertical {
+    display: flex;
+    flex-direction: column;
+    // gap: 1.2rem;
+    padding-top: 0.5rem;
+
+    mat-form-field {
+        width: 100%;
+    }
+
+    .uniform-mode,
+    .custom-mode {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .radio-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+
+        .radio-label {
+            font-size: 14px;
+            color: rgba(0, 0, 0, 0.6);
+        }
+
+        .radio-options {
+            display: flex;
+            gap: 1.5rem;
+        }
+    }
+}
+
+.btn-container {
+    padding-top: 0.5rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.8rem;
+}

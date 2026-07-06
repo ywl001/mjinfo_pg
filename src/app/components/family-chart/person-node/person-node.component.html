@@ -1,0 +1,44 @@
+<div
+  #root
+  class="root family-group"
+  [attr.data-node-id]="id"
+  appResizeObserver
+  [class.start-id]="isStart"
+>
+  <div class="family-row"  >
+    <!-- 父亲（主节点） -->
+    <div class="person main" (click)="onPersonClick(data)">
+      <img [src]="memberPhoto | async" (error)="onImgError($event, data.sex)" />
+      <div class="name">{{ data.name }}</div>
+    </div>
+
+    <!-- 多个配偶（横向排列） -->
+    @if (spouses.length > 0) {
+      <div class="spouses">
+        @for (spouse of spouses; track spouse.pid; let i = $index) {
+          <div class="spouse-wrapper">
+            <div
+              class="person spouse"
+              [attr.data-mother-id]="spouse.pid"
+              (click)="onPersonClick(spouse)"
+            >
+              <img
+                [src]="getSpousePhoto(spouse) | async"
+                (error)="onImgError($event, spouse.sex)"
+              />
+              <div class="name">{{ spouse.name }}</div>
+            </div>
+
+            <!-- 连接点在配偶正下方 -->
+            <div
+              class="connection-point"
+              [attr.data-mother-id]="spouse.pid"
+            ></div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- 连接点（用于画线） -->
+</div>

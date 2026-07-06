@@ -1,0 +1,101 @@
+$button_width: 60px;
+
+.root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+
+  .map {
+    position: absolute;
+    inset: 0; // 等同于 top/right/bottom/left: 0;
+  }
+
+  .people-panel {
+    position: absolute;
+    top: 0;
+    right: 0 + $button_width;
+    width: 358px;
+    height: 100%;
+    background: #fff;
+    box-shadow: -4px 0 10px rgba(0, 0, 0, 0.2);
+    transform: translateX(calc(100% + 60px)); // ✅ 用 calc()
+    transition: transform 0.4s ease;
+    z-index: 10;
+  
+    &.open {
+      transform: translateX(0);
+    }
+  }
+
+  .search {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    /* 水平参考点居中 */
+    transform: translateX(-50%);
+    /* 自身向左偏移一半宽度，达到真正居中 */
+    width: 500px;
+    min-width: 500px;
+  }
+
+  .btn-container {
+    position: absolute;
+    width: $button_width;
+    height: 100%;
+    background-color: white;
+    right: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-left: 1px solid;
+    padding-top: 10px;
+    gap:10px;
+
+    .divider{
+      width: 80%;
+      height: 2px;
+      background-color: gray;
+    }
+  }
+}
+
+.global-loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.bottom-tip {
+  position: fixed;
+  bottom: 20px;              /* 距离屏幕底部 */
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 50vw;               /* 占屏幕 50% */
+  max-width: 600px;          /* 防止超宽 */
+  min-width: 280px;
+
+  padding: 12px 16px;
+  text-align: center;
+
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-size: 14px;
+  border-radius: 6px;
+
+  z-index: 9999;
+
+  /* 动画相关 */
+  // opacity: 0;
+  // pointer-events: none;
+  // transition: opacity 0.3s ease, transform 0.3s ease;
+}

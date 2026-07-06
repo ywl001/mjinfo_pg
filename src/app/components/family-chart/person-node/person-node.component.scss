@@ -1,0 +1,101 @@
+.family-group {
+    border-radius: 12px;
+    transition: all 0.2s;
+  
+    // 高亮边框
+    &.start-id {
+      border: 3px solid yellow;
+    }
+  
+    .family-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgb(253, 255, 222);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid rgb(117, 122, 122); // 默认边框
+  
+      // 如果父节点高亮，去掉内层边框避免叠加
+      .family-group.start-id & {
+        border: none;
+      }
+  
+      // --------------------
+      // 主节点 person
+      // --------------------
+      .person.main {
+        border-radius: 12px 0 0 12px;
+        text-align: center;
+        transition: background 0.2s;
+  
+        &:hover {
+          background: #cad2f8;
+        }
+  
+        .name {
+          color: red;
+        }
+  
+        img {
+          width: 60px;
+          height: 60px;
+          border-radius: 50%;
+          object-fit: cover;
+        }
+      }
+  
+      // --------------------
+      // 配偶节点
+      // --------------------
+      .spouses {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+  
+        .spouse-wrapper {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          position: relative;
+          border-radius: 0 12px 12px 0;
+          transition: background 0.2s;
+  
+          &:hover {
+            background: #fddede;
+          }
+  
+          .person.spouse {
+            text-align: center;
+  
+            img {
+              width: 60px;
+              height: 60px;
+              border-radius: 50%;
+              object-fit: cover;
+            }
+  
+            .name {
+              margin-top: 4px;
+              font-size: 14px;
+            }
+          }
+  
+          .connection-point {
+            position: absolute;
+            width: 0px;
+            height: 0px;
+            background: #1976d2;
+            border-radius: 50%;
+            bottom: -4px; // 圆点向下突出一半
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 4px rgba(25, 118, 210, 0.6);
+          }
+        }
+      }
+    }
+  }
+  

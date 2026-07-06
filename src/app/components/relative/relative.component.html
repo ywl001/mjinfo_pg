@@ -1,0 +1,11 @@
+<div class="root">
+  @if (basePeople) {
+    <app-relative-info [data]="basePeople"></app-relative-info>
+  }
+  <div class="divider"></div>
+  <div>查询添加的直系亲属：</div>
+  <app-people-select
+    #selectPeopleComponent
+    (selectedPeople)="onSelectPeople($event)"
+  ></app-people-select>
+</div>

@@ -20,14 +20,28 @@
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+            "outputPath": {
+              "base": "E:/deploy/www/mjinfo",
+              "browser": ""
+            },
+            "baseHref": "/mjinfo/",
             "assets": [
+              "src/favicon.ico",
+              "src/assets",
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "node_modules/@arcgis/core/assets",
+                "output": "assets/arcgis"
               }
             ],
             "styles": [
-              "src/styles.scss"
+              "src/styles.scss",
+              "./node_modules/toastr/build/toastr.css",
+              "node_modules/@arcgis/core/assets/esri/themes/light/main.css",
+              "node_modules/pannellum/build/pannellum.css"
+            ],
+            "scripts": [
+              "node_modules/pannellum/build/pannellum.js"
             ]
           },
           "configurations": {
@@ -36,7 +50,7 @@
                 {
                   "type": "initial",
                   "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumError": "50MB"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -61,7 +75,8 @@
               "buildTarget": "mjinfo_mysql:build:production"
             },
             "development": {
-              "buildTarget": "mjinfo_mysql:build:development"
+              "buildTarget": "mjinfo_mysql:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"
@@ -86,6 +101,36 @@
           }
         }
       }
+    },
+   
+    "info-window": {
+      "projectType": "library",
+      "root": "projects/info-window",
+      "sourceRoot": "projects/info-window/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/info-window/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/info-window/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "tsConfig": "projects/info-window/tsconfig.spec.json"
+          }
+        }
+      }
     }
+  },
+  "cli": {
+    "analytics": "02d48022-48a8-4fa6-b5be-92609bdf78d4"
   }
 }

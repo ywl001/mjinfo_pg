@@ -1,0 +1,7 @@
+<div #container 
+     class="container"
+     (mousedown)="onMouseDown($event)" 
+>
+  <img class="bg-img" src="assets/img/znz_bg.svg" />
+  <img class="pointer" src="assets/img/znz.svg" [style.transform]="'rotate(' + angle + 'deg)'" />
+</div>

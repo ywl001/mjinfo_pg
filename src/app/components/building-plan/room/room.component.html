@@ -1,0 +1,5 @@
+<div #root class="root" 
+appResizeObserver (resized)="onResized($event)"
+[style.left.px]="x" [style.top.px]="y" (click)="onClick()">{{roomName}}
+
+</div>

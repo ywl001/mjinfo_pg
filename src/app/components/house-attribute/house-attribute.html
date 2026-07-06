@@ -1,0 +1,46 @@
+<h1 mat-dialog-title style="margin-left: 30px">
+  {{ form.get("name")?.value || "编辑信息" }}
+</h1>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div mat-dialog-content class="form-container">
+    <!-- 名称 -->
+    <mat-form-field appearance="outline">
+      <mat-label>名称:</mat-label>
+      <input matInput formControlName="name" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>村庄或社区:</mat-label>
+      <input matInput formControlName="community" />
+    </mat-form-field>
+    <!-- <mat-form-field appearance="outline">
+      <mat-label>房屋朝向:</mat-label>
+      <input
+        matInput
+        readonly
+        placeholder="请选择方向"
+        formControlName="angle"
+        (click)="onSelectAngle()"
+      />
+    </mat-form-field> -->
+
+    <mat-form-field appearance="outline" >
+      <mat-label>备注信息</mat-label>
+      <textarea matInput rows="4" formControlName="summary" style="width: 100%;"></textarea>
+    </mat-form-field>
+  </div>
+
+  <div mat-dialog-actions class="btn-container">
+    <button mat-raised-button mat-dialog-close>取消</button>
+    <button
+      mat-raised-button
+      color="primary"
+      cdkFocusInitial
+      type="submit"
+      [disabled]="form.invalid"
+    >
+      确定
+    </button>
+  </div>
+</form>

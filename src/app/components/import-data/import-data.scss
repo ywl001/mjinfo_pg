@@ -1,0 +1,110 @@
+.import-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+}
+
+.paste-area {
+    // flex: 1;
+    min-height: 200px;
+    border: 2px dashed #90caf9;
+    border-radius: 8px;
+    padding: 16px;
+    background: #f9fcff;
+    outline: none;
+    overflow: auto;
+    cursor: text;
+}
+
+.paste-area:focus {
+    border-color: #1976d2;
+    background: #e3f2fd;
+}
+
+.preview-container {
+    flex: 1;
+    overflow: auto; // ✅ 自动出现滚动条
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 8px;
+    background: #fafafa;
+    min-height: 200px;
+    max-height: 60vh; // ✅ 限制最大高度
+}
+
+
+.empty-hint {
+    color: #999;
+    text-align: center;
+    padding: 40px 0;
+}
+
+.import-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .spacer {
+        flex: 1;
+    }
+}
+
+// import-data.scss
+.import-log {
+    margin-top: 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 12px;
+    background: #fafafa;
+    font-size: 14px;
+}
+
+.log-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1976d2;
+}
+
+.log-list {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 8px;
+}
+
+.log-item {
+    display: flex;
+    align-items: center;
+    padding: 4px 0;
+
+    &.success {
+        color: #2e7d32;
+    }
+
+    &.fail {
+        color: #c62828;
+    }
+}
+
+.icon {
+    font-weight: bold;
+    margin-right: 6px;
+    font-size: 16px;
+}
+
+.summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+
+    .close-btn {
+        margin-left: 12px;
+    }
+}

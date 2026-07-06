@@ -1,0 +1,60 @@
+<h1 mat-dialog-title style="margin-left: 30px;">{{ form.get('name')?.value || '添加标记' }}</h1>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div mat-dialog-content class="formContainer">
+        <!-- 名称 -->
+        <mat-form-field appearance="outline">
+            <mat-label>名称:</mat-label>
+            <input matInput formControlName="name" required />
+            @if(form.get('name')?.hasError('required')){
+            <mat-error>
+                名称为必填项
+            </mat-error>
+            }
+        </mat-form-field>
+
+        <!-- 联系电话 -->
+        <mat-form-field appearance="outline">
+            <mat-label>联系电话:</mat-label>
+            <input matInput formControlName="tel" />
+        </mat-form-field>
+
+        <!-- 图标 -->
+        <mat-form-field appearance="outline">
+            <mat-label>图标:</mat-label>
+            <input matInput formControlName="symbol" [matAutocomplete]="auto" />
+            <mat-autocomplete #auto="matAutocomplete">
+                @for (icon of filteredIcons$ | async; track $index) {
+                <mat-option [value]="icon.name">
+                    <img alt="" class="option-img" [src]="icon.icon" height="25" />
+                    <span>{{ icon.name }}</span>
+                </mat-option>
+                }
+            </mat-autocomplete>
+        </mat-form-field>
+
+        <!-- 可见比例 -->
+        <mat-form-field appearance="outline">
+            <mat-label>可见比例：</mat-label>
+            <input matInput formControlName="display_scale" [matAutocomplete]="autoScale" />
+            <mat-autocomplete #autoScale="matAutocomplete">
+                @for (item of scales; track $index) {
+                <mat-option [value]="item">{{ item }}</mat-option>
+                }
+            </mat-autocomplete>
+        </mat-form-field>
+
+        <!-- 描述 -->
+        <mat-form-field appearance="outline">
+            <mat-label>简介：</mat-label>
+            <textarea matInput cdkTextareaAutosize formControlName="summary"></textarea>
+        </mat-form-field>
+    </div>
+
+    <div mat-dialog-actions class="btn-container">
+        <button mat-button mat-dialog-close>取消</button>
+        <button mat-button color="primary" cdkFocusInitial type="submit" [disabled]="form.invalid">
+            确定
+        </button>
+    </div>
+</form>

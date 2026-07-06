@@ -1,0 +1,46 @@
+<h2 mat-dialog-title>{{ mode === 'login' ? '用户登录' : '用户注册' }}</h2>
+
+<div mat-dialog-content>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <!-- 用户名 -->
+    <mat-form-field appearance="outline" class="w100">
+      <mat-label>用户名</mat-label>
+      <input matInput formControlName="username">
+    </mat-form-field>
+
+    <!-- 密码 -->
+    <mat-form-field appearance="outline" class="w100">
+      <mat-label>密码</mat-label>
+      <input matInput type="password" formControlName="password">
+    </mat-form-field>
+
+    <!-- 仅注册显示 -->
+    @if(mode === 'register'){
+    <ng-container>
+      <mat-form-field appearance="outline" class="w100">
+        <mat-label>真实姓名</mat-label>
+        <input matInput formControlName="real_name">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w100">
+        <mat-label>单位</mat-label>
+        <input matInput formControlName="unit">
+      </mat-form-field>
+    </ng-container>
+    }
+
+    <button mat-raised-button color="primary" class="w100" [disabled]="loading">
+      {{ mode === 'login' ? '登录' : '注册' }}
+    </button>
+  </form>
+
+  <button mat-button color="accent" class="switch" (click)="switchMode()">
+    {{ mode === 'login' ? '没有账号？点击注册' : '已有账号？点击登录' }}
+  </button>
+
+  @if(message){
+  <div class="message">{{ message }}</div>
+  }
+</div>

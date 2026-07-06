@@ -1,0 +1,60 @@
+.window {
+    position: fixed;
+    background: rgb(188, 243, 238);
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    font-family: 'Segoe UI', sans-serif;
+    user-select: none;
+    transition: none;
+  }
+  
+  .window.maximized {
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  
+  .title-bar {
+    background: linear-gradient(180deg, #f8f9fa, #e9ecef);
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: move;
+    border-bottom: 1px solid #dee2e6;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  
+  .title { max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  
+  .buttons button {
+    width: 30px; height: 30px; border: none; border-radius: 4px;
+    font-weight: bold; cursor: pointer; background: transparent;
+    color: #495057; transition: 0.2s;
+  }
+  .buttons button:hover { background: #e9ecef; }
+  .btn.close:hover { background: #e81123 !important; color: white !important; }
+  
+  .content {
+    height: calc(100% - 43px); /* 原 */
+    /* 改为 */
+    height: calc(100% - 43px - 16px); /* 减去 padding */
+    // padding: 16px;
+    box-sizing: border-box; /* 关键！包含 padding */
+    overflow: hidden;
+    // overflow-y: auto;
+    // overflow-x: hidden;
+  }
+  
+  /* 调整大小柄 */
+  .resize {
+    position: absolute; background: transparent; z-index: 9;
+  }
+  .resize.right   { right: 0; top: 0; width: 6px; height: 100%; cursor: ew-resize; }
+  .resize.bottom  { bottom: 0; left: 0; width: 100%; height: 6px; cursor: ns-resize; }
+  .resize.corner  { right: 0; bottom: 0; width: 12px; height: 12px; cursor: nwse-resize; }
+  
+  /* 拖动时高亮 */
+  .window.dragging { opacity: 0.95; }

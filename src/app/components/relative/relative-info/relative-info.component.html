@@ -1,0 +1,20 @@
+<div class="root">
+  @if (data) {
+    <div class="base-people">{{ data.name }}<span style="font-size: 12px;">{{data.pid}}</span>
+      <span class="btn" (click)="onShowFamilyTree()">家族图</span>
+    </div>
+  }
+  @if (relatives) {
+    @for (item of relatives; track $index) {
+      <div class="relative-container" (click)="onChageBasePeople(item)">
+        <div class="relative-people">
+          {{ relativeInfo.get(item.id) }}:{{ item.name }}
+        </div>
+        <div
+          class="btn-remove"
+          (click)="onBreakRelative(item); $event.stopPropagation()"
+        ></div>
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,66 @@
+.container {
+    min-width: 200px;
+
+    .title-container{
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-end;
+        padding: 10px;
+
+        .title{
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .subtitle{
+            font-size: 14px;
+            margin-left: 10px;
+            color: #666;
+        }
+    }
+
+    .images-container {
+        display: flex;
+        flex-direction: row;
+        width: 300px;              /* 只显示一张 */
+        overflow-x: auto;          /* 横向滚动 */
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory; /* 滚动吸附（可选但推荐） */
+
+        .photo-wrapper {
+            position: relative !important;
+            flex: 0 0 300px;           /* 每张固定 300px */
+            height: 200px;             /* 根据你图片高度调整 */
+            scroll-snap-align: start;  /* 滚动时一张一张停 */
+            .photo-item {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+    
+            /* 全景图标 */
+            .pano-icon {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 80px;
+                height: 80px;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                /* 不影响点击图片 */
+                background: rgba(0, 0, 0, 0.4);
+                border-radius: 50%;
+                padding: 6px;
+            }
+        }
+
+    }
+
+    .text-container {
+        width: 280px;
+        max-height: 100px;
+        overflow-y: auto;
+
+    }
+}

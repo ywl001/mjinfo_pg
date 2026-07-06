@@ -1,0 +1,74 @@
+<div class="import-container">
+  <h1>{{title}}</h1>
+  <!-- 顶部切换 -->
+  <mat-button-toggle-group
+    [(ngModel)]="mode"
+    color="primary"
+    exclusive
+    (change)="onModeChange($event)"
+  >
+    <mat-button-toggle value="paste">📋 粘贴导入</mat-button-toggle>
+    <mat-button-toggle value="file">📁 文件导入</mat-button-toggle>
+  </mat-button-toggle-group>
+
+  <!-- 内容区 -->
+  <div class="content-area">
+    @if (mode === "paste") {
+      <!-- 粘贴导入 -->
+      <div class="paste-area" (paste)="onPaste($event)" tabindex="0">
+        @if (peopleData.length > 0) {
+          <ng-container>
+            <div class="preview-container">
+              <app-preview-table
+                [data]="peopleData"
+                [columns]="displayedColumns"
+              ></app-preview-table>
+            </div>
+          </ng-container>
+        } @else {
+          <div class="empty-hint">📋 从 Excel 复制后，点击此处再粘贴即可</div>
+        }
+      </div>
+    } @else {
+      <!-- 文件导入 -->
+      <div class="file-area">
+        <button mat-stroked-button color="primary" (click)="fileInput.click()">
+          选择文件
+        </button>
+        <input
+          #fileInput
+          type="file"
+          accept=".csv,.xlsx,.xls,.json"
+          (change)="onFileSelected($event)"
+          hidden
+        />
+        <div class="preview-container">
+          @if (peopleData.length > 0) {
+            <div class="file-preview">
+              <app-preview-table
+                [data]="peopleData"
+                [columns]="displayedColumns"
+              ></app-preview-table>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- 底部操作 -->
+  <div class="actions">
+    @if(isShowSameHousehold){
+      <mat-checkbox [(ngModel)]="includeSameHousehold">导入同户人员</mat-checkbox>
+    }
+    <span class="spacer"></span>
+    <button
+      mat-raised-button
+      color="accent"
+      (click)="onImport()"
+      [disabled]="!isImport"
+    >
+      导入
+    </button>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+.root {
+    position: absolute;
+    cursor: pointer;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    font-size: 18px;
+
+    // background-color: cadetblue;
+    &:hover {
+        color: crimson
+    }
+}
